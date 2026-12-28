@@ -6,13 +6,15 @@
 
 Tsuri is a simple macOS macro for **Fisch** on Roblox. It casts your rod, clicks **SHAKE**, reels in fish, and repeats until you press **Esc**.
 
+**Download for [Apple silicon](https://github.com/FrozenProductions/Tsuri/releases/latest/download/Tsuri-macOS-arm64.zip) · [Intel](https://github.com/FrozenProductions/Tsuri/releases/latest/download/Tsuri-macOS-x86_64.zip)** · macOS 14 or later
+
 <p align="center">
   <img src="Resources/preview.png" alt="Tsuri’s timer, casts, rounds, and Esc button" width="292" height="40">
 </p>
 
 ## Getting started
 
-1. Open Tsuri and allow **Accessibility** and **Screen Recording** when prompted. Reopen the app.
+1. Unzip the download, drag **Tsuri.app** to **Applications**, and open it. Allow **Accessibility** and **Screen Recording** when prompted. Reopen the app.
 2. Join Fisch on Roblox and face the water.
 3. Choose your rod slot in Tsuri and click **Start fishing**.
 

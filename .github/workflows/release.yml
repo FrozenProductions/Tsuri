@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build and verify Apple silicon and Intel apps
+        run: |
+          set -euo pipefail
+          version=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+          [[ "$GITHUB_REF_NAME" == "v$version" ]]
+          mkdir dist
+          for arch in arm64 x86_64; do
+            make build SWIFT_FLAGS="--arch $arch"
+            app="Tsuri.app"
+            [[ "$(lipo -archs "$app/Contents/MacOS/Tsuri")" == "$arch" ]]
+            [[ "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" == "$version" ]]
+            codesign --verify --deep --strict "$app"
+            ditto -c -k --keepParent "$app" "dist/Tsuri-macOS-$arch.zip"
+            mv "$app" "$RUNNER_TEMP/Tsuri-$arch.app"
+          done
+          (cd dist && shasum -a 256 *.zip > SHA256SUMS.txt)
+
+      - name: Publish both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Tsuri $GITHUB_REF_NAME" \
+            --notes-file "ReleaseNotes/$GITHUB_REF_NAME.md" \
+            dist/*.zip dist/SHA256SUMS.txt

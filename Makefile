@@ -7,7 +7,7 @@ ICON_PLIST := .build/TsuriIcon.plist
 build: Resources/Info.plist Resources/Icons/Tsuri.icon
 	swift build $(SWIFT_FLAGS) -c $(CONFIGURATION)
 	mkdir -p $(CONTENTS)/MacOS $(CONTENTS)/Resources
-	cp .build/$(CONFIGURATION)/Tsuri $(CONTENTS)/MacOS/
+	cp "$$(swift build $(SWIFT_FLAGS) -c $(CONFIGURATION) --show-bin-path)/Tsuri" $(CONTENTS)/MacOS/
 	cp Resources/Info.plist $(CONTENTS)/
 	xcrun actool Resources/Icons/Tsuri.icon --app-icon Tsuri \
 		--platform macosx --target-device mac \
