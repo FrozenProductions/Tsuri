@@ -1,0 +1,18 @@
+# Swift Package Manager and Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS and local builds
+.DS_Store
+*.app/
+*.dSYM/
+*.xcarchive/
+*.zip
+
+# Standalone icon exports
+Resources/Icons/PNG/
+Resources/Icons/Tsuri.icns
+Resources/Icons/Tsuri.svg
